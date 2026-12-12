@@ -28,6 +28,10 @@ def check(tip: str) -> str:
         raise ValueError("tip must be exactly one sentence ending in a period")
     if "\n" in tip or tip != tip.strip():
         raise ValueError("tip must be a single trimmed line")
+    if "\t" in tip or "  " in tip:
+        raise ValueError("tip must use single spaces between words")
+    if not tip.startswith("Tip: "):
+        raise ValueError("tip must start with 'Tip: '")
     return tip
 
 
